@@ -1,60 +1,46 @@
-# Abhay Verma's Portfolio 🚀
+# Abhay Verma — Portfolio
 
-Welcome to my portfolio! This README provides an overview of my skills, projects, and contact information. Feel free to explore and connect!
+Personal portfolio for **Abhay Verma**, Full Stack Developer specialising in **.NET Core**, **Angular**, and **SQL Server**, building with **Python**, **Generative AI**, and **Agentic AI**.
 
-## Table of Contents 📖
-1. [Introduction](#introduction)
-2. [Projects](#projects)
-3. [Skills](#skills)
-4. [Contact](#contact)
-5. [Portfolio Snapshot](#portfolio-snapshot)
+**Live site:** https://vermaabhay734.github.io/abhay/
 
-## Introduction 👋
-Hey there! I'm Abhay Verma, a passionate web developer. 
-My mission? Crafting pixel-perfect websites that make users go "Wow!" 🌟
+## Stack
 
-- **Name**: Abhay Verma
-- **LinkedIn**: [Connect with me](https://www.linkedin.com/in/vermaabhay734/)
-- **GitHub**: [Check out my GitHub](https://github.com/vermaabhay734)
-- **Portfolio**: [View live](https://vermaabhay734.github.io/abhay/)
+- **Framework:** React 19 + TypeScript + Vite 6
+- **Styling:** Tailwind CSS v4 with light/dark CSS custom properties (system preference by default + toggle)
+- **Fonts:** Self-hosted Bricolage Grotesque (headings) and Instrument Sans (body) via `@fontsource-variable/*`
+- **Icons:** `lucide-react` + minimal inline brand SVGs (no hotlinked external logos)
+- **Contact Form:** EmailJS (`@emailjs/browser`) with client-side validation and spam honeypot
+- **SEO & Rendering:** Build-time static SSR prerendering into `dist/index.html`, Person JSON-LD, Open Graph (`1200×630` card), sitemap, manifest, and SVG/PNG favicons
+- **Deployment:** GitHub Pages (`gh-pages`) with Vite `base: '/abhay/'`
 
-## Projects 🛠️
-Here are some of the projects I've poured my heart and code into:
+## Scripts
 
-1. **Portfolio Website**: You're currently browsing it! Built with React, this site showcases my skills, projects, and contact info. [View live](https://vermaabhay734.github.io/abhay/)
+```bash
+npm install            # Install dependencies
+npm run dev            # Start local dev server
+npm run typecheck      # Run strict TypeScript check
+npm run build          # Typecheck, build client, SSR prerender dist/index.html
+npm run preview        # Preview the built site locally under /abhay/
+npm run deploy         # Build and publish dist/ to gh-pages
+```
 
-2. **E-Commerce Wonderland**: Dive into the world of online shopping with this responsive e-commerce platform. Users can explore and purchase products with ease. 🛒
+To regenerate optimized portrait WebP variants, icons, and the Open Graph card from `src/images/profile.png`:
 
-3. **Weather Whisperer**: Always be prepared for the weather with this handy app that provides accurate forecasts. Whether it's sunshine or rain, you'll know what to expect. ☀️🌧️
+```bash
+node scripts/build-assets.mjs
+```
 
-4. **Textutils**: Dive into the world of text manipulation with Textutils! This web app allows you to play with text in various ways, including converting to uppercase, lowercase, clearing text, copying text, removing extra spaces, finding email addresses, and more. Give it a try and streamline your text editing tasks! 💬✨ [Explore now](https://vermaabhay734.github.io/textutils/)
+## Content Structure
 
+All copy and structured entries live under `src/data/`:
 
-
-## Skills 🚀
-I wield these tech tools like a wizard:
-
-- **HTML**: Crafting the structure of the web.
-- **CSS**: Styling elements to perfection.
-- **JavaScript**: Making websites interactive and dynamic.
-- **React**: Building efficient and scalable user interfaces.
-- **Git**: Managing version control and collaboration.
-
-## Contact 📬
-Let's chat! Whether you want to discuss code, collaborate on a project, or just share cat memes, I'm all ears. 🐱
-
-Feel free to reach out via LinkedIn or GitHub. Let's create something awesome together! 🤝
-
-## Portfolio Snapshot
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Hero%20Section.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Skills.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Exp.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Projects.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Edu.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Contact.png)
-![Portfolio Snapshot](./src/images/Portfolio%20Snapshot/Footer.png)
-
-
----
-
-This README provides a brief glimpse into my journey as a developer. For more details, check out my live portfolio!
+| File | Contents |
+| --- | --- |
+| `src/data/profile.ts` | Name, title, summary, proof points, navigation links, social links, EmailJS config |
+| `src/data/products.ts` | Single array of live products (add one object to add a new app) |
+| `src/data/work.ts` | Enterprise case studies (problem, what I built, result) |
+| `src/data/experience.ts` | Cognizant roles and achievements timeline |
+| `src/data/skills.ts` | Categorised skills matrix |
+| `src/data/certification.ts` | Primary Anthropic certification + training list |
+| `src/data/education.ts` | B.Tech degree details |
