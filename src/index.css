@@ -1,0 +1,129 @@
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/instrument-sans";
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #faf9f5;
+  --bg-elevated: #ffffff;
+  --bg-subtle: #f1eee5;
+  --border: #dfd9c8;
+  --border-strong: #c9c0a8;
+  --text: #12110e;
+  --text-muted: #524d43;
+  --text-faint: #676156;
+  --accent: #ffc400;
+  --accent-hover: #e6b000;
+  --accent-ink: #12110e;
+  --accent-text: #7d5b00;
+  --accent-soft: rgba(255, 196, 0, 0.16);
+  --danger: #b42318;
+  --danger-bg: #fef3f2;
+  --danger-border: #fecdca;
+  --success: #067647;
+  --success-bg: #ecfdf3;
+  --success-border: #abefc6;
+  --nav-bg: rgba(250, 249, 245, 0.9);
+  --font-display: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, -apple-system, sans-serif;
+  --font-body: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, sans-serif;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #080808;
+  --bg-elevated: #11110f;
+  --bg-subtle: #171714;
+  --border: #252420;
+  --border-strong: #393730;
+  --text: #f5f3ec;
+  --text-muted: #aba698;
+  --text-faint: #918c7e;
+  --accent: #ffc400;
+  --accent-hover: #ffd133;
+  --accent-ink: #080808;
+  --accent-text: #ffc400;
+  --accent-soft: rgba(255, 196, 0, 0.12);
+  --danger: #fda29b;
+  --danger-bg: rgba(180, 35, 24, 0.16);
+  --danger-border: rgba(240, 68, 56, 0.35);
+  --success: #75e0a7;
+  --success-bg: rgba(6, 118, 71, 0.18);
+  --success-border: rgba(23, 178, 106, 0.35);
+  --nav-bg: rgba(8, 8, 8, 0.88);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--bg);
+    color: var(--text);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    margin: 0;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  border-radius: 9999px;
+  background-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  font-size: 0.875rem;
+  transform: translateY(-200%);
+  transition: transform 150ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
